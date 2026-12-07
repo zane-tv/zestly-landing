@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <title>Zestly</title>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="#0f0d0d"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="27.5" stroke="#ffffff" stroke-opacity=".16"/>
+  <!-- Two text baselines connected by a cut, forward-moving Z. -->
+  <path d="M31 33H97V46L65 73H44L78 46H31V33Z" fill="#ffffff"/>
+  <path d="M63 56H84L50 83H97V96H31V83L63 56Z" fill="#ffffff"/>
+  <path d="M83 33H97V46H83V33Z" fill="#fe2c02"/>
+</svg>

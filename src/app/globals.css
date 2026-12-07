@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "@designcodeio/threeui/style.css";
+
+:root {
+  color-scheme: dark;
+
+  /* DESIGN.md — Giga / Zestly Obsidian Palette */
+  --color-obsidian: #000000;
+  --color-onyx: #0f0d0d;
+  --color-charcoal: #171615;
+  --color-graphite: #262828;
+  --color-void: #050404;
+  --color-paper: #ffffff;
+  --color-ash: #878686;
+  --color-smoke: #6f6e6e;
+  --color-fog: #939292;
+  --color-ember-red: #fe2c02;
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --glass-bg: rgba(15, 13, 13, 0.56);
+
+  --radius-card: 16px;
+  --radius-image: 12px;
+  --radius-chip: 6px;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-onyx);
+    color: var(--color-paper);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-onyx);
+    color: var(--color-paper);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-ember-red);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  /* Typography system from DESIGN.md */
+  .font-display {
+    font-family: var(--font-display), Georgia, "Times New Roman", serif;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-eyebrow {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  /* Container with strict equal left & right content edges */
+  .z-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+
+  /* Pill buttons — DESIGN.md: nothing rectangular should be clickable */
+  .btn-pill-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9999px;
+    background-color: var(--color-paper);
+    color: var(--color-obsidian);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 22px;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+    cursor: pointer;
+  }
+
+  .btn-pill-light:hover {
+    background-color: #eceae8;
+    transform: translateY(-1px);
+  }
+
+  .btn-pill-light:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-pill-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9999px;
+    background-color: var(--color-charcoal);
+    color: var(--color-paper);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 22px;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease;
+    cursor: pointer;
+  }
+
+  .btn-pill-dark:hover {
+    background-color: #1f1e1d;
+    border-color: rgba(255, 255, 255, 0.24);
+    transform: translateY(-1px);
+  }
+
+  .btn-pill-dark:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Glass Badge Pill */
+  .glass-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 5px 14px;
+  }
+
+  /* Surface cards — depth via stepping, never heavy drop-shadows */
+  .surface-charcoal {
+    background-color: var(--color-charcoal);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+  }
+
+  .surface-graphite {
+    background-color: var(--color-graphite);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+  }
+
+  .surface-glass {
+    background-color: rgba(15, 13, 13, 0.52);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--radius-card);
+  }
+}
+
+.card-lift {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.media-zoom {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .media-zoom {
+  transform: scale(1.022);
+}
+
+/* Hero entrance — plays once on load */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroRise 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation: heroRise 780ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.hero-enter-delay-2 {
+  animation: heroRise 780ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.hero-enter-delay-3 {
+  animation: heroRise 780ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+}
+
+/* Subtle pulsing live indicator */
+@keyframes emberPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+.ember-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--color-ember-red);
+  animation: emberPulse 2.4s ease-in-out infinite;
+}
+
+/* Custom range slider for Frosted Glass UI Sandbox */
+input[type="range"].z-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+input[type="range"].z-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  border: 2px solid var(--color-obsidian);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+input[type="range"].z-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"].z-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-paper);
+  border: 2px solid var(--color-obsidian);
+  cursor: pointer;
+}
+
+/* Ambient fallback ground behind WebGL scenes so no container is ever empty */
+.ember-fallback-bg {
+  background:
+    radial-gradient(65% 58% at 50% 44%, rgba(254, 44, 2, 0.24) 0%, rgba(254, 44, 2, 0.06) 44%, rgba(0, 0, 0, 0) 76%),
+    radial-gradient(40% 35% at 72% 28%, rgba(255, 114, 62, 0.12) 0%, rgba(0, 0, 0, 0) 70%),
+    #000000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2,
+  .hero-enter-delay-3,
+  .ember-dot {
+    animation: none;
+  }
+  .card-lift,
+  .media-zoom,
+  .btn-pill-light,
+  .btn-pill-dark {
+    transition: none;
+  }
+}
