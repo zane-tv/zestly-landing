@@ -28,7 +28,7 @@ const monoFont = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://zestly-landing.vercel.app",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://zestly.zanedev.pro",
   ),
   title: {
     default: "Zestly v1.2 — Private Screen, Live Video Voice & Full-Page AI Translator",
